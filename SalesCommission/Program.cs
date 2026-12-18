@@ -98,6 +98,8 @@ internal class Program
             Console.WriteLine($"Performance Bonus      : {performanceBonus:N2} EGP");
             Console.WriteLine("--------------------------------------------------");
             Console.WriteLine($"Final Compensation     : {finalCompensation:N2} EGP");
+            Console.WriteLine($"Performance Status     : {performanceStatus}");
+            Console.WriteLine("==================================================");
         }
         else
         {
