@@ -1,0 +1,44 @@
+[1mdiff --git a/SalesCommission/Program.cs b/SalesCommission/Program.cs[m
+[1mindex fcbb043..5128d4c 100644[m
+[1m--- a/SalesCommission/Program.cs[m
+[1m+++ b/SalesCommission/Program.cs[m
+[36m@@ -70,6 +70,10 @@[m [minternal class Program[m
+ [m
+             decimal finalCommission = originalCommission - deduction;[m
+ [m
+[32m+[m[32m<<<<<<< HEAD[m
+[32m+[m[32m            if (grossSales != 0)[m
+[32m+[m[32m                returnRate = returnedProducts / grossSales * 100;[m
+[32m+[m[32m=======[m
+             decimal performanceBonus = 0m;[m
+             if (targetAchievement >= 150 && returnRate <= 5)[m
+             {[m
+[36m@@ -77,9 +81,7 @@[m [minternal class Program[m
+             }[m
+ [m
+             decimal finalCompensation = basicSalary + finalCommission + performanceBonus;[m
+[31m-[m
+[31m-            if (grossSales != 0)[m
+[31m-                returnRate = returnedProducts / grossSales * 100;[m
+[32m+[m[32m>>>>>>> feature/bonus[m
+ [m
+             // ========== REPORT ==========[m
+             Console.WriteLine("SALES REPORT");[m
+[36m@@ -92,8 +94,17 @@[m [minternal class Program[m
+             Console.WriteLine($"Net Sales              : {netSales:N2} EGP");[m
+             Console.WriteLine($"Monthly Target         : {monthlyTarget:N2} EGP");[m
+             Console.WriteLine($"Target Achievement     : {targetAchievement:N2}%");[m
+[32m+[m[32m<<<<<<< HEAD[m
+[32m+[m[32m            Console.WriteLine($"Return Rate            : {returnRate:N2}%");[m
+[32m+[m[32m=======[m
+[32m+[m[32m            Console.WriteLine("--------------------------------------------------");[m
+             Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");[m
+[32m+[m[32m            Console.WriteLine($"Performance Bonus      : {performanceBonus:N2} EGP");[m
+             Console.WriteLine("--------------------------------------------------");[m
+[32m+[m[32m            Console.WriteLine($"Final Compensation     : {finalCompensation:N2} EGP");[m
+[32m+[m[32m>>>>>>> feature/bonus[m
+[32m+[m[32m            Console.WriteLine("--------------------------------------------------");[m
+[32m+[m[32m            Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");[m
+         }[m
+         else[m
+         {[m

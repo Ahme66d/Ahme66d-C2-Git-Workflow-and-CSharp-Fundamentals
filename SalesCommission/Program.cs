@@ -70,8 +70,18 @@ internal class Program
 
             decimal finalCommission = originalCommission - deduction;
 
+<<<<<<< HEAD
             if (grossSales != 0)
                 returnRate = returnedProducts / grossSales * 100;
+=======
+            decimal performanceBonus = 0m;
+            if (targetAchievement >= 150 && returnRate <= 5)
+            {
+                performanceBonus = 2000m;
+            }
+
+            decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
+>>>>>>> feature/bonus
 
             // ========== REPORT ==========
             Console.WriteLine("SALES REPORT");
@@ -84,7 +94,15 @@ internal class Program
             Console.WriteLine($"Net Sales              : {netSales:N2} EGP");
             Console.WriteLine($"Monthly Target         : {monthlyTarget:N2} EGP");
             Console.WriteLine($"Target Achievement     : {targetAchievement:N2}%");
+<<<<<<< HEAD
             Console.WriteLine($"Return Rate            : {returnRate:N2}%");
+=======
+            Console.WriteLine("--------------------------------------------------");
+            Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");
+            Console.WriteLine($"Performance Bonus      : {performanceBonus:N2} EGP");
+            Console.WriteLine("--------------------------------------------------");
+            Console.WriteLine($"Final Compensation     : {finalCompensation:N2} EGP");
+>>>>>>> feature/bonus
             Console.WriteLine("--------------------------------------------------");
             Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");
         }
