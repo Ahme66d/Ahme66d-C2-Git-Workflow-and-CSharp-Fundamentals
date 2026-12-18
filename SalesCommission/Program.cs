@@ -9,74 +9,83 @@ internal class Program
     {
         // ========== EMPLOYEE DATA ==========
         string employeeName = "Mona Adel";
-        decimal basicSalary = 8000.00m;
-        decimal grossSales = 210000.00m;
-        decimal returnedProducts = 6000.00m;
-        decimal monthlyTarget = 120000.00m;
+        decimal basicSalary = 8000m;
+        decimal grossSales = 210000m;
+        decimal returnedProducts = 6000m;
+        decimal monthlyTarget = 120000m;
 
         // ========== VALIDATION ==========
         bool isValid = true;
         string errorMessage = "";
 
-        if (basicSalary < 0 || grossSales < 0 || returnedProducts < 0)
+        if (basicSalary < 0)
         {
             isValid = false;
-            errorMessage = "Error: None of the basicSalary, grossSales, or returnedProducts can be negative.";
+            errorMessage = "Error: Basic salary cannot be negative.";
+        }
+        else if (grossSales < 0)
+        {
+            isValid = false;
+            errorMessage = "Error: Gross sales cannot be negative.";
+        }
+        else if (returnedProducts < 0)
+        {
+            isValid = false;
+            errorMessage = "Error: Returned products value cannot be negative.";
         }
         else if (returnedProducts > grossSales)
         {
             isValid = false;
             errorMessage = "Error: Returned products value cannot exceed gross sales.";
         }
-        if (monthlyTarget < 0)
+        else if (monthlyTarget <= 0)
         {
             isValid = false;
-            errorMessage = "Error: Monthly target cannot be negative.";
+            errorMessage = "Error: Monthly target must be greater than zero.";
         }
 
-        else if (isValid)
+        if (isValid)
         {
-            // bussiness rules
+            // ========== CALCULATIONS ==========
             decimal netSales = grossSales - returnedProducts;
-            decimal targetAchievement = (netSales / monthlyTarget) * 100;
-            decimal commissionRate = 0.0m;
+            decimal targetAchievement = netSales / monthlyTarget * 100;
 
+            decimal commissionRate;
             if (targetAchievement >= 150)
-            {
                 commissionRate = 0.08m;
-            }
-            else if (targetAchievement > 150 || targetAchievement <= 100)
-            {
+            else if (targetAchievement >= 100)
                 commissionRate = 0.05m;
-            }
-            else if (targetAchievement > 100 || targetAchievement <= 50)
-            {
+            else if (targetAchievement >= 50)
                 commissionRate = 0.02m;
-            }
-            else if (targetAchievement > 50)
-            {
-                commissionRate = 0.0m;
-            }
+            else
+                commissionRate = 0m;
 
             decimal originalCommission = netSales * commissionRate;
-            decimal deduction = 0m;
+
             decimal returnRate = returnedProducts / grossSales * 100;
 
+            decimal deduction = 0m;
             if (returnRate > 10)
-            {
                 deduction = originalCommission * 0.5m;
-            }
+
             decimal finalCommission = originalCommission - deduction;
 
-            // Display the results
-            Console.WriteLine("================SALES REPORT================");
-            Console.WriteLine($"Employee Name : {employeeName}");
-            Console.WriteLine($"Basic Salary  : {basicSalary:N2} EGP");
-            Console.WriteLine($"Net Sales     : {netSales:N2} EGP");
+            // ========== REPORT ==========
+            Console.WriteLine("SALES REPORT");
+            Console.WriteLine("==================================================");
+            Console.WriteLine($"Employee Name          : {employeeName}");
+            Console.WriteLine($"Basic Salary           : {basicSalary:N2} EGP");
+            Console.WriteLine("--------------------------------------------------");
+            Console.WriteLine($"Gross Sales            : {grossSales:N2} EGP");
+            Console.WriteLine($"Returned Products      : {returnedProducts:N2} EGP");
+            Console.WriteLine($"Net Sales              : {netSales:N2} EGP");
+            Console.WriteLine($"Monthly Target         : {monthlyTarget:N2} EGP");
+            Console.WriteLine($"Target Achievement     : {targetAchievement:N2}%");
+            Console.WriteLine("--------------------------------------------------");
         }
         else
         {
-            Console.WriteLine("Error: " + errorMessage);
+            Console.WriteLine(errorMessage);
         }
     }
 }
