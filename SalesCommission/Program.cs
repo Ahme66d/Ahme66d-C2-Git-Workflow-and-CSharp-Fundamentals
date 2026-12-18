@@ -78,6 +78,10 @@ internal class Program
 
             decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
+            string performanceStatus = targetAchievement >= 150 ? "Outstanding" :
+            targetAchievement >= 100 ? "Target Achieved" :
+            targetAchievement >= 50 ? "Below Target" : "Needs Improvement";
+            
             // ========== REPORT ==========
             //Console.WriteLine("SALES REPORT");
             Console.WriteLine("==================================================");
