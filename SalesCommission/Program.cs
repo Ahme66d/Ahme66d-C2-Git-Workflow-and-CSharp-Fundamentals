@@ -70,6 +70,9 @@ internal class Program
 
             decimal finalCommission = originalCommission - deduction;
 
+            if (grossSales != 0)
+                returnRate = returnedProducts / grossSales * 100;
+
             // ========== REPORT ==========
             Console.WriteLine("SALES REPORT");
             Console.WriteLine("==================================================");
@@ -81,8 +84,9 @@ internal class Program
             Console.WriteLine($"Net Sales              : {netSales:N2} EGP");
             Console.WriteLine($"Monthly Target         : {monthlyTarget:N2} EGP");
             Console.WriteLine($"Target Achievement     : {targetAchievement:N2}%");
-            Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");
+            Console.WriteLine($"Return Rate            : {returnRate:N2}%");
             Console.WriteLine("--------------------------------------------------");
+            Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");
         }
         else
         {
