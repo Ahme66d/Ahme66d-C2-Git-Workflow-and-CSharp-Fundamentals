@@ -27,6 +27,11 @@ internal class Program
             isValid = false;
             errorMessage = "Error: Returned products value cannot exceed gross sales.";
         }
+         if (monthlyTarget < 0 )
+        {
+            isValid = false;
+            errorMessage = "Error: Monthly target cannot be negative.";
+        }
 
         else if (isValid)
         {
