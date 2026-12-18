@@ -79,7 +79,8 @@ internal class Program
             decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
             // ========== REPORT ==========
-            Console.WriteLine("SALES REPORT");
+            //Console.WriteLine("SALES REPORT");
+            Console.WriteLine("SALES COMMISSION REPORT");
             Console.WriteLine("==================================================");
             Console.WriteLine($"Employee Name          : {employeeName}");
             Console.WriteLine($"Basic Salary           : {basicSalary:N2} EGP");
