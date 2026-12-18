@@ -61,7 +61,7 @@ internal class Program
             decimal originalCommission = netSales * commissionRate;
             decimal deduction = 0m;
             decimal returnRate = returnedProducts / grossSales * 100;
-            
+
             if (returnRate > 10)
             {
                 deduction = originalCommission * 0.5m;
@@ -69,11 +69,10 @@ internal class Program
             decimal finalCommission = originalCommission - deduction;
 
             // Display the results
+            Console.WriteLine("================SALES REPORT================");
             Console.WriteLine($"Employee Name : {employeeName}");
             Console.WriteLine($"Basic Salary  : {basicSalary:N2} EGP");
             Console.WriteLine($"Net Sales     : {netSales:N2} EGP");
-            Console.WriteLine($"Return Rate   : {returnRate:f2} %");
-            Console.WriteLine($"Final Commission: {finalCommission:N2} EGP");
         }
         else
         {
