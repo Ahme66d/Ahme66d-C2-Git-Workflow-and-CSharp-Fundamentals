@@ -1,10 +1,11 @@
 ﻿using System;
 
-class Program
-{
-    static void Main(string[] args)
-    {
+namespace SalesCommission;
 
+internal class Program
+{
+    public static void Main(string[] args)
+    {
         // ========== EMPLOYEE DATA ==========
         string employeeName = "Mona Adel";
         decimal basicSalary = 8000.00m;
@@ -15,7 +16,19 @@ class Program
         // ========== VALIDATION ==========
         bool isValid = true;
         string errorMessage = "";
-        if (isValid)
+
+        if (basicSalary < 0 || grossSales < 0 || returnedProducts < 0 )
+        {
+            isValid = false;
+            errorMessage = "Error: None of the basicSalary, grossSales, or returnedProducts can be negative.";
+        }
+        else if (returnedProducts > grossSales)
+        {
+            isValid = false;
+            errorMessage = "Error: Returned products value cannot exceed gross sales.";
+        }
+
+        else if (isValid)
         {
             // bussiness rules
             decimal netSales = grossSales - returnedProducts;
