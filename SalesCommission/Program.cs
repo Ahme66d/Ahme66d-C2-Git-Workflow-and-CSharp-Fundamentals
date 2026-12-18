@@ -74,14 +74,14 @@ internal class Program
 
             decimal performanceBonus = 0m;
             if (targetAchievement >= 150 && returnRate <= 5)
-                performanceBonus = 3000m;
+                performanceBonus = 2000m;
 
             decimal finalCompensation = basicSalary + finalCommission + performanceBonus;
 
             string performanceStatus = targetAchievement >= 150 ? "Outstanding" :
             targetAchievement >= 100 ? "Target Achieved" :
             targetAchievement >= 50 ? "Below Target" : "Needs Improvement";
-
+            
             // ========== REPORT ==========
             //Console.WriteLine("SALES REPORT");
             Console.WriteLine("==================================================");
