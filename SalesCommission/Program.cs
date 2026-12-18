@@ -1,5 +1,4 @@
 ﻿using System;
-using static System.Console;
 
 namespace SalesCommission;
 
@@ -39,43 +38,14 @@ internal class Program
             // bussiness rules
             decimal netSales = grossSales - returnedProducts;
 
-            decimal targetAchievement = (netSales / monthlyTarget) * 100;
-
-            decimal commissionRate = 0.0m;
-
-            if (targetAchievement >= 150)
-            {
-                commissionRate = 0.08m;
-            }
-            else if (targetAchievement >= 100)
-            {
-                commissionRate = 0.05m;
-            }
-            else if (targetAchievement >= 50)
-            {
-                commissionRate = 0.02m;
-            }
-            else
-            {
-                commissionRate = 0m;
-            }
-
-            //Console.WriteLine(commissionRate);
-            // return;
-
-            decimal originalCommission = netSales * commissionRate;
-
             // Display the results
-            WriteLine($"Employee Name       : {employeeName}");
-            WriteLine($"Basic Salary        : {basicSalary:N2} EGP");
-            WriteLine($"Net Sales           : {netSales:N2} EGP");
-            WriteLine($"Target Achievement  : {targetAchievement}%");
-            WriteLine($"Original Commission : {originalCommission:N2} EGP");
-            WriteLine($"Commission Rate     : {commissionRate}");
+            Console.WriteLine($"Employee Name : {employeeName}");
+            Console.WriteLine($"Basic Salary  : {basicSalary:N2} EGP");
+            Console.WriteLine($"Net Sales     : {netSales:N2} EGP");
         }
         else
         {
-            WriteLine("Error: " + errorMessage);
+            Console.WriteLine("Error: " + errorMessage);
         }
     }
 }
