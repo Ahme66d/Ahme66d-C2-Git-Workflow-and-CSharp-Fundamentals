@@ -81,6 +81,7 @@ internal class Program
             Console.WriteLine($"Net Sales              : {netSales:N2} EGP");
             Console.WriteLine($"Monthly Target         : {monthlyTarget:N2} EGP");
             Console.WriteLine($"Target Achievement     : {targetAchievement:N2}%");
+            Console.WriteLine($"Final Commission       : {finalCommission:N2} EGP");
             Console.WriteLine("--------------------------------------------------");
         }
         else
